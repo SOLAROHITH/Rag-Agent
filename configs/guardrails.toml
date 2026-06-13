@@ -1,0 +1,26 @@
+[thresholds]
+# Injection detection - block if confidence exceeds this
+injection_confidence = 0.7
+
+# Hallucination - warn if grounding confidence below this
+hallucination_grounding_min = 0.6
+
+# Toxicity - block if confidence exceeds this
+toxicity_confidence = 0.7
+
+# PII - block if detected with any confidence
+pii_confidence = 0.5
+
+[behavior]
+# What to do when guardrail fails: "block" | "warn" | "sanitize"
+injection_action = "block"
+toxicity_action = "block"
+hallucination_action = "warn"
+pii_action = "block"
+
+# Message returned when response is blocked
+blocked_message = "I'm sorry, I cannot provide a response to that request. Please try a different question."
+
+[logging]
+log_guardrail_decisions = true
+log_blocked_inputs = false  # Set false to avoid logging PII

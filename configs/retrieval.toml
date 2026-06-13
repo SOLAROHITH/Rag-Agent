@@ -1,0 +1,19 @@
+[retrieval]
+top_k = 20
+rerank_top_k = 5
+hybrid_search = true
+bm25_weight = 0.3
+dense_weight = 0.7
+score_threshold = 0.0
+
+[chunking]
+strategy = "recursive"
+chunk_size = 800
+chunk_overlap = 150
+separators = ["\n\n", "\n", ". ", " ", ""]
+
+[qdrant]
+collection_name = "rag_documents"
+distance_metric = "Cosine"
+vector_size = 768          # bge-base-en-v1.5 → 768 dims | OpenAI → 3072
+on_disk_payload = true

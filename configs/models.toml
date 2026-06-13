@@ -1,0 +1,28 @@
+[llm]
+provider = "ollama"             # "openai" | "ollama"
+model = "llama3.1:latest"       # Fast (4.9GB). Switch to qwen3.6:latest for higher quality
+temperature = 0.1
+max_tokens = 1024               # Keep low for speed on local models
+streaming = true
+ollama_base_url = "http://localhost:11434/v1"
+
+[embeddings]
+provider = "local"              # "openai" | "local" (sentence-transformers)
+model = "BAAI/bge-base-en-v1.5" # downloaded automatically on first run
+dimensions = 768
+batch_size = 32
+
+[reranker]
+provider = "cohere"             # Set to "none" to disable
+model = "rerank-v3.5"
+top_n = 5
+fallback_on_missing_key = true  # Gracefully skip if no COHERE_API_KEY
+
+[router]
+model = "llama3.1:latest"       # Uses same Ollama instance
+temperature = 0.0
+
+[local_mode]
+# When true, skips slow output guardrail LLM calls (toxicity/PII/hallucination)
+# Keeps only input injection check. Recommended for local models.
+skip_output_guardrails = true

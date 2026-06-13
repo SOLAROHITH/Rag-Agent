@@ -1,0 +1,16 @@
+[app]
+name = "rag-agent-platform"
+version = "0.1.0"
+environment = "development"
+log_level = "INFO"
+
+[server]
+host = "0.0.0.0"
+port = 8000
+reload = true
+workers = 1
+
+[uploads]
+directory = "uploads"
+max_file_size_mb = 50
+allowed_extensions = ["pdf", "docx", "txt", "md"]
