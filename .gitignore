@@ -1,0 +1,64 @@
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+*.so
+
+# ── Virtual environments ───────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env.local
+
+# ── Secrets — NEVER commit these ──────────────────────────────
+.env
+*.key
+*.pem
+secrets.toml
+
+# ── Data & uploads ────────────────────────────────────────────
+uploads/
+data/
+*.pdf
+*.docx
+qdrant_storage/
+qdrant-bin/
+qdrant.zip
+
+# ── Cache & model downloads ───────────────────────────────────
+.cache/
+*.cache
+huggingface/
+
+# ── Test artifacts ────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.coveragerc
+
+# ── IDE ───────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Docker ────────────────────────────────────────────────────
+*.log
+
+# ── uv ────────────────────────────────────────────────────────
+.uv/
+uv.lock
